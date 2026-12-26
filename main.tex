@@ -1,0 +1,1506 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},
+ pdftitle={Five-part Borsuk partitions from a minimizing diameter chord in four dimensions}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Five-part Borsuk partitions from a minimizing\\diameter chord in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $X$ be a compact set of diameter one in Euclidean four-space.
+To each diameter chord assign the distance from the centre of a
+smallest enclosing ball to the nearest point at distance at least
+one from both ends. If some minimizing chord joins two points
+which are each other's unique farthest points, $X$ splits into
+at most five parts of strictly smaller diameter. The chord need
+not be isolated, and other minimizing chords may have branching
+endpoints arbitrarily close to both ends. We prove a local extension
+theorem for covers by one open set and four projected quadrants.
+The main difficulty is controlling pairs whose distances tend to
+one while their endpoints approach the two ends of the chord.
+Our proof for squared enclosing radius at most $0.36635$ allows
+any enclosing centre. For larger circumradius we use Xiang's bound.
+\end{abstract}
+
+\section{A criterion on a single diameter chord}
+
+Let $X\subset\mathbb R^4$ be compact of diameter one. Call points
+at distance one neighbours and a pair of neighbours a diameter
+chord. Given a centre $o\in\mathbb R^4$, define
+\[
+ F_o(x,y)=\min\{\,|c-o|^2:\ c\in\mathbb R^4,\quad |c-x|\ge1,\quad |c-y|\ge1\,\}.
+\]
+The point $c$ need not belong to $X$. A chord is minimizing if
+it minimizes $F_o$ among all diameter chords of $X$. We write
+$F$ for $F_0$. All terminating decimals in bounds are exact.
+
+\begin{theorem}\label{main}
+Suppose $|x-o|^2\le0.36635$ for all $x\in X$. If some minimizing
+chord $PQ$ has the property that $P$ and $Q$ are each other's
+unique neighbours, then $X$ admits a partition into at most five
+sets of diameter strictly less than one.
+\end{theorem}
+
+\begin{corollary}\label{circum}
+For the centre of the smallest enclosing ball the same assertion
+holds without a radius restriction. In particular it suffices
+that some diameter chord has both ends on that ball's boundary
+and they are each other's unique neighbours.
+\end{corollary}
+\begin{proof}
+For squared circumradius $r\ge0.36635$ apply the computer-assisted
+result of Xiang \cite[Theorem~1.1]{X}. In the remaining range
+Theorem~\ref{main} applies. To check the last assertion, translate
+the centre to zero. Every diameter chord has midpoint $m$ with
+$|m|\le\sqrt{r-1/4}$. Its nearest common exterior point lies on
+the two unit spheres by Lemma~\ref{ang:poles}, hence has norm at
+least $\sqrt3/2-\sqrt{r-1/4}$. For two boundary points the
+midpoint attains its bound and is perpendicular to the chord
+direction, so this lower bound is attained.
+\end{proof}
+
+Compact independent pieces, meaning pieces containing no neighbours,
+have diameter strictly less than one. From a cover by such pieces
+one obtains a partition by assigning points to the first piece
+containing them and dropping empty pieces. The statements also work
+for any bounded set of positive diameter by imposing the hypotheses
+on its closure after rescaling. We make no assertion that an arbitrary
+compact set has a minimizing chord of the required kind. The general
+four-dimensional Borsuk problem remains open.
+
+\paragraph{Why the endpoints matter.}
+Sager611 \cite[Lemma~A]{SagerA} gives a closely related argument
+when $1/4<r<1/3$ and both endpoints lie on the smallest sphere.
+After removing the open ball with that chord as diameter, four
+quadrants of a plane projection separate the remaining diameter
+pairs away from the two endpoints. Even when the two endpoints
+have no other neighbours, putting them into distinct classes
+can leave a class accumulating at both. Its diameter is still one.
+The reduction of Kolpakov \cite[Theorem~29]{K} to the closure of
+the points having at least two neighbours illustrates why accumulation
+matters. Both chosen endpoints can lie in that closure, as in
+Section~\ref{example}.
+
+\paragraph{Method and related arguments.}
+The objective $F$ also occurs in the completion problem in
+\cite[Lemma~8]{Completion}. We use it here to obtain an open cap
+and a positive measure set of rotations of four closed quadrants.
+The proof of the extension theorem draws on the two opposite
+choices of parity and comparisons of chains in Sager611's treatment
+of the three-contact case at $r=1/3$ \cite[Section~2]{SagerClosed}.
+Related recolourings on a sphere appear in \cite[Lemma~6 and
+Appendix~A]{Sphere}. In the present setting the points may have
+unequal norms, and only some rotations are available. We fix a
+single rotation for a sequence of changes in the cap. Obstructions
+to recolouring then yield finite trees. We compare polygonal paths
+through those trees at equal transverse scales, keeping track of
+the fifth colour as a possible obstruction at every step.
+
+Sections~\ref{sec:extension}--\ref{sec:conclude} give the extension
+theorem independently of the radial estimates. The remaining
+argument constructs the required quadrants and applies the theorem
+to a minimizing chord. The proof of Theorem~\ref{main} is
+self-contained.
+
+\section{An extension theorem}\label{sec:extension}
+
+Call a set independent if it contains no pair at distance one. The
+points $P,Q$ of our chord will be called the poles. All other points
+will be called ordinary. In this section we need only that each pole
+has the other as its unique neighbour. They need not minimize a function.
+Put $d=Q-P$ and $D(x)=\min\{|x-P|,|x-Q|\}$. In small disjoint closed
+neighbourhoods of the poles use $x=P+\xi$ on the first side and
+$y=Q+\zeta$ on the second. On each side take linear coordinates
+$(h_i,\pi_i)\in\mathbb R\times\mathbb R^2$ of the displacement from
+the pole, annihilating $d$. The two systems must be dual in the sense
+that
+\[
+ \xi\cdot\zeta=(d\cdot\xi)(d\cdot\zeta)+h_xh_y+\pi_x\cdot\pi_y .
+\]
+The same orthonormal system on both sides will suffice in our
+application. Write $D_i=D(i)$, $r_i=|\pi_i|$, $h_i^\pm=\max\{\pm h_i,0\}$
+and
+\[
+ L_x=1-|x-Q|^2,\qquad L_y=1-|y-P|^2,\qquad A_i=D_i^2+L_i.
+\]
+Here $L_i>0$ at ordinary points. Since
+$2d\cdot\xi=A_x$ and $-2d\cdot\zeta=A_y$,
+\begin{equation}\label{identity}
+ N(x,y):=1-|x-y|^2
+ =L_x+L_y+2\pi_x\cdot\pi_y+2h_xh_y-\tfrac12 A_x A_y\ge0 .
+\end{equation}
+Both coordinate systems are invertible on $d^\perp$. Hence, absorbing
+an $O(D_i^4)$ term near each pole, we have
+\begin{equation}\label{coordinate}
+ D_i^2=O(r_i^2+h_i^2+L_i^2),\qquad A_i=O(r_i^2+h_i^2+L_i).
+\end{equation}
+
+\begin{theorem}\label{extension}
+Let $X$ be compact of diameter one in $\mathbb R^4$, with poles
+and coordinates as above. Suppose the following conditions hold.
+\begin{enumerate}
+\item An open independent set $E$ in $X$ misses the poles. Each
+ordinary point of $\overline E$ sufficiently close to a pole
+has no neighbour in $\overline E$.
+\item There is a continuous map $\Pi:X\to\mathbb R^2$ agreeing
+with $\pi_i$ near the poles. For a positive measure set of rotations,
+the inverse image of each of the four closed quadrants is independent
+among the ordinary points of $H=X\setminus E$.
+\item Near the poles the points of $H$ satisfy
+$h_i\ge kD_i^2-C L_i$ for some $k,C>0$.
+For neighbouring ordinary points $x,y$ of $H$ sufficiently close
+to $P,Q$, respectively, $\pi_x\cdot\pi_y<0$.
+\end{enumerate}
+Then $X$ can be covered by five compact independent sets.
+\end{theorem}
+
+The conclusion allows all five sets to change near the poles.
+The proof uses the strict angle condition on just one fixed annulus,
+together with its sign closer to the poles. We measure rotations on
+$\mathbb R/(\pi/2)\mathbb Z$. A zero vector belongs to all quadrants.
+
+\subsection{How far a change near the poles can affect the angles}
+Here and below $\asymp$ means upper and lower bounds up to fixed
+positive factors. A pair approaching opposite poles is called close
+to contact for the following estimate if
+\begin{equation}\label{almost}
+ 0\le N(x,y)\le\tfrac14\min(L_x,L_y).
+\end{equation}
+
+\begin{lemma}\label{near}
+For ordinary points on the two sides satisfying \eqref{almost},
+suppose
+\[
+ h_x\ge kD_x^2-C L_x,\qquad h_y\ge\epsilon D_y^2-C L_y,\qquad
+ 0<\epsilon\le\min\{1,k\}.
+\]
+As $D_x+D_y\to0$ with $D_x/\epsilon\to0$, uniformly
+\begin{equation}\label{ordinary}
+ r_xr_y>0,\qquad L_x+L_y+h_x^+h_y^+=O(r_xr_y),
+ \qquad A_x A_y=o(r_xr_y).
+\end{equation}
+For fixed $\epsilon$ and $0<D_x,D_y\le\eta$ with $\eta/\epsilon$
+sufficiently small, consider the pairs with $\pi_x\cdot\pi_y\ge0$.
+For each such pair project the two directions modulo $\pi/2$ and
+take the short closed arc between them. All these arcs can be covered
+by an open set of length $O(\eta^2/\epsilon)$, with implied constant
+independent of $\epsilon$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{identity} the negative parts of the heights and the
+terms in $A_x A_y$ involving $L_i$ cost $o(L_x+L_y)$. Thus
+\[
+ L_x+L_y+h_x^+h_y^+
+ \le C_1\big((-\pi_x\cdot\pi_y)^++D_x^2D_y^2\big).
+\]
+If $r_xr_y=O(D_x^2D_y^2)$ along a sequence, both losses $L_i$
+are $O(D_x^2D_y^2)$. Using
+$\epsilon D_y^2 h_x^+\le(h_y^++CL_y)h_x^+$ and its counterpart
+with $k$ gives $|h_x|=O(D_x^2/\epsilon)$ and
+$|h_y|=O(D_y^2)$. Hence $r_i\asymp D_i$ by \eqref{coordinate},
+a contradiction. This proves \eqref{ordinary}.
+
+When $\pi_x\cdot\pi_y\ge0$ the same loss and height bounds hold
+directly, so $r_i\asymp D_i$. Now \eqref{identity} gives an angle
+between $\pi/2-O(D_xD_y)$ and $\pi/2$. Group pairs by
+\[
+ s/2<D_x\le s,\qquad t/2<D_y\le t,\qquad
+ s,t\in\{\eta,\eta/2,\eta/4,\ldots\}.
+\]
+Split each group according to eight sectors for the first direction
+and the two senses of rotation to the second. For pairs $(x,y),(x',y')$
+in one class, both crossed cosines are at least $-O(st/\epsilon)$.
+Indeed, \eqref{identity} bounds $-2\pi_x\cdot\pi_{y'}$ by
+$L_x+L_{y'}+2|h_xh_{y'}|=O(s^2t^2/\epsilon)$, and likewise with
+the roles exchanged. The difference of the first directions is at
+most $\pi/4$. One crossed angle adds this difference in absolute
+value to one of the original angles, giving a difference of at most
+$O(st/\epsilon)$. Thus all the short arcs of a class, including
+singletons, lie in an open arc of length $O(st/\epsilon)$.
+Sum the two geometric series. Any rotation putting both vectors
+in a common closed quadrant lies on the corresponding short arc.
+\end{proof}
+
+\section{Finite trees of obstructions}\label{sec:trees}
+
+We now prove Theorem~\ref{extension}, arguing by contradiction until
+Section~\ref{sec:conclude}. If $D(x)\to0$ and $N(x,y)\to0$, then
+$y$ approaches the opposite pole. This follows from compactness
+and uniqueness of the neighbour of each pole. It applies to any
+fixed number of successive steps.
+
+\subsection{One rotation for all the trees}
+
+Take disjoint closed neighbourhoods on the two sides so small that
+each is independent and the local conditions in Theorem~\ref{extension}
+hold. Take $r>0$ sufficiently small that $\{D\le r\}$ lies inside them.
+Choose $0<b<r/2$ so that every neighbour of a point with $D\le 2b$
+is on the opposite side with $D<r$. Ordinary unit pairs of $H$ with
+one end at $D\le b$ and the other at $D\ge b$ form a compact set
+disjoint from the poles. Thus their projection angles are at least
+$\pi/2+2\lambda$ for some $0<\lambda<\pi/8$, also available if
+there are no such pairs.
+
+Let $0<\epsilon_j<\min\{1,k\}$ tend to zero. With $\rho_j>0$ small,
+replace $E$ near $Q$ by
+\[
+ E_j=E\cap\big(\{|y-Q|>\rho_j\}\cup
+       \{|y-Q|<2\rho_j,\ h_y<\epsilon_jD_y^2-C L_y\}\big),
+ \qquad H_j=X\setminus E_j .
+\]
+Each $E_j$ is open and independent. In $H_j$ the height lower
+bounds of Lemma~\ref{near} hold with $\epsilon=\epsilon_j$, while
+\begin{equation}\label{fifthbound}
+ z\in\overline E_j,\quad |z-Q|<\rho_j
+ \quad\Longrightarrow\quad h_z\le\epsilon_jD_z^2 .
+\end{equation}
+First prescribe $\eta_j<\min\{b/2,\epsilon_j^2\}$ small enough that
+the union $B$ of the open sets in Lemma~\ref{near} for all $j$ has
+length less than $\lambda/4$ and less than the measure of the good
+rotations in Theorem~\ref{extension}. Then choose $\rho_j<\eta_j/2$
+so every neighbour of a point within $\rho_j$ of $Q$ has $D<\eta_j/2$.
+Fix one of the good rotations outside $B$, numbering its four closed
+quadrants $0,1,2,3$ counterclockwise. These quadrants work for ordinary
+points of every $H_j$. Indeed any newly admitted pair has both ends
+at $D\le\eta_j$ and the last assertion of Lemma~\ref{near} applies
+if its projection angle is at most $\pi/2$.
+
+\subsection{Why a finite obstruction must occur}
+
+For each fixed $j$ make a copy of each point of $H_j$ for each
+quadrant containing its image, labelled by that quadrant. Also give
+each point of the compact set $\overline E_j\cap\{D\le r\}$ a copy
+with a fifth label. Call the first four labels ordinary.
+Choose either parity of ordinary labels as targets on the $P$ side,
+the other parity as targets on the $Q$ side. Include the fifth label
+among the targets on the $Q$ side. The reserves for a point on one
+side are all targets on the opposite side.
+
+For $0<a_n<b$, $a_n\downarrow0$, call copies with $D\ge a_n$
+outer and the rest inner. Declare a conflict at distance at least
+$1-\tau$, with $0<\tau=\tau_{j,n}<1/n$. Choose $\tau$ so small
+that the following hold for $n\ge4$.
+\begin{enumerate}
+\item Copies of the same label cannot conflict if either is outer.
+Any conflict with a point at $D\le b$ goes to the opposite side at
+$D<r$.
+\item For conflicts between outer points on the two sides,
+\begin{equation}\label{tol}
+  N(i,i')\le n^{-1}\min\{L_i,L_{i'}\}.
+\end{equation}
+\item In such a conflict of two ordinary labels with at least one
+end at $D\le b$, if both points belong to $H$ then the angle is
+strictly obtuse. It is at least $\pi/2+\lambda$ when the other end
+has $D\ge b$. If one point is outside $H$, both have $D\le\eta_j$.
+\end{enumerate}
+Indeed these are compactness assertions at fixed $j,n$. Each label
+class is closed, and the outer part has no unit pair with any point
+of that class, including the poles. The fifth class uses the local
+condition on $\overline E$. For \eqref{tol} use positivity of $L_i$
+on each outer part. In the last assertion one may take the closure
+of the new points, since all are within $\rho_j$ of $Q$.
+
+Mark all copies at $D\ge b$. In each subsequent round mark all
+unmarked outer copies for which every reserve is the label of a
+conflicting copy marked in a previous round. Retain every mark made
+at a finite round. Each still unmarked outer copy has a free reserve,
+since finitely many blockers would all have appeared by some round.
+
+Suppose every inner copy also has a free reserve. Keep the labels of
+the marked copies and give all others a free reserve. The two sides
+have disjoint reserves and each side is independent with diameter
+strictly below $1-\tau$, shrinking $\tau$ if necessary. Thus within
+each resulting class all distances are below $1-\tau$. Their closures
+are independent. Thicken the first four closures to relatively open
+sets with independent closures. The compact remainder lies in the
+union of the fifth closure and $E_j\cap\{D>r\}$. This union is
+independent. Indeed points of the fifth closure at $D\le b$ have
+no neighbours at $D>r$, and all its other points belong to the
+original fifth class. We would have a five-cover.
+
+Consequently some inner copy has all its reserves blocked. Start
+at a marked blocker with an ordinary target label. Recursively retain
+one earlier marked blocker for each reserve as a child, stopping at
+the initially marked copies. Marks decrease in round number, so this
+gives a finite tree of outer copies. For fixed $j$ and parity, as
+$n\to\infty$ the root and all nodes within any fixed number of steps
+from it approach their respective poles. In particular we can
+reach either prescribed ordinary $P$ label within two steps of the
+root. All nodes have target labels. A node with $D<b$ has both
+ordinary targets of the opposite side as children. On the $P$ side
+it also has a fifth child.
+
+\subsection{A uniform angle margin}
+
+Every ordinary node with $D<b$ has projection nonzero and angle
+within its own quadrant in
+\begin{equation}\label{margin}
+  [\lambda/2,\pi/2-\lambda/2].
+\end{equation}
+To see this, always choose the child with label one less modulo four.
+The angles within quadrants decrease at every strictly obtuse step.
+A nondecreasing step crosses only angles in $B$ after adding the
+fixed rotation, by Lemma~\ref{near} and \eqref{tol}. Indeed the
+angle between the projections then equals $\pi/2$ minus the increase.
+The final step reaches $D\ge b$ and decreases the angle by at least
+$\lambda$. If the starting angle is below $\lambda$, the whole
+interval from it to $\lambda$ must be covered by the increases,
+of union length at most $|B|<\lambda/4$. Always choosing one more
+instead proves the other bound.
+
+Henceforth a family consists of the trees for one $j$ and one
+parity, indexed by $n$. A limit near the poles means $n\to\infty$
+with the specified nodes tending to their poles. The ordinary edges
+in such limits satisfy \eqref{ordinary} uniformly even if $j$ varies.
+For old pairs one may use a fixed $\epsilon$ in Lemma~\ref{near}.
+For new pairs this follows from $\eta_j\le\epsilon_j^2$. We also
+have $N(x,y)=o(r_xr_y)$ by \eqref{tol}.
+
+\section{Comparing paths of the two parities}\label{sec:paths}
+
+Compare any ordinary $P$ target of one parity with any ordinary $P$
+target of the other. For each choose as its $Q$ target the quadrant
+opposite the other $P$ target. After permuting and changing signs
+of the two coordinates the designated projections have the form
+\begin{equation}\label{types}
+ \begin{array}{c|cc}
+   &P&Q\\ \hline
+  +&(R,pR)&(-T,qT)\\
+  -&(R',-p'R')&(-T',-q'T')
+ \end{array}
+\end{equation}
+with all slopes in a common interval $[a,b_*]$, $0<a<1<b_*$
+closed under reciprocals, by \eqref{margin}.
+Here $R$ or $T$ always denotes the absolute first coordinate,
+comparable to $r_i$. On the $P$ side write
+\[
+ s_i=L_i/(2R_i),\qquad v_i=h_i^+/R_i.
+\]
+The order we need is determined on a fixed vertical line in the
+$(R,L)$ plane. A path ending lower on that line will supply a point
+of higher normalized height $v$ at the small scale of any point on
+the competing path.
+
+\subsection{Paths and witnesses}
+Start at a designated $P$ node very near $P$, follow children with
+the designated labels alternately and stop at the first $P$ node at
+$D\ge d_0$, for a small fixed $d_0>0$. For small enough $d_0$ and
+large enough $n$ each pair of steps starting at $D<d_0$ stays
+within $D<b$, by compactness and uniqueness of neighbours at both
+poles. The path must stop because the tree is finite.
+Interpolate linearly between successive $P$ nodes in the data
+$\pi,R,L,h,A$ and also interpolate $h^+$, calling the latter
+interpolant $\widetilde h$. Thus
+$0\le\widetilde h-h\le C L$. Each segment has a \emph{witness},
+the intervening $Q$ node $y$. Interpolation preserves
+$N(i,z)\ge0$ in \eqref{identity} for any fixed $z$ on the other side.
+An interpolated point need not belong to $X$.
+
+Associate to a path point and a witness the vectors
+\[
+ U=(s,1/R,\widetilde h/R),\qquad
+ V_y=(1/T,L_y/(2T),h_y^+/T).
+\]
+There is a common $0<\gamma<1$ such that, on all paths,
+\begin{equation}\label{gap}
+ U\cdot V_y\le1-\gamma\ \text{for its witness},\qquad
+ U\cdot V_{y'}\ge1+\gamma\ \text{for any opposite witness}.
+\end{equation}
+Indeed, at actual nodes replacing $h_i h_y$ by $h_i^+h_y^+$
+costs $o(L_i+L_y)$ by $h_i^-\le C L_i$ on both sides. For the
+own witness, \eqref{identity}, \eqref{ordinary}, \eqref{tol}
+give $U\cdot V_y=1-pq+o(1)$, or the primed version. For an
+opposite witness, retain $N\ge0$ and discard the favourable
+$A_i A_{y'}$ term to obtain $(1+o(1))U\cdot V_{y'}\ge1+p q'$,
+or its counterpart. The error here is relative to the first two
+terms, so the scales may be unrelated. Take $d_0$ small and $n$
+large using the uniform estimates. The vector $U$ on a segment
+is a convex combination of the endpoint vectors, using the original
+weights multiplied by $R_i$ and renormalized. This proves \eqref{gap}.
+
+At equal $R$, if points $w,x$ from opposite parities have
+$s_w\le s_x$, use first the witness of $x$ and then that of $w$.
+With $\mu=(1+\gamma)/(1-\gamma)>1$, comparison coordinate by
+coordinate in \eqref{gap} gives
+\begin{equation}\label{order}
+ \widetilde h_w/R\ge\mu\,\widetilde h_x/R,\qquad
+ s_x\ge\mu s_w .
+\end{equation}
+Indeed for the first comparison only the third coordinate can
+increase, and for the reverse comparison only the first can increase.
+In particular the paths are disjoint in the $(R,L)$ plane.
+
+\subsection{Choosing a single family}
+The last node has $R$ bounded below uniformly. Its $L$ is bounded
+below by compactness off the pole, and $s\le T$ by \eqref{gap}.
+Choose $R_0>0$ below this common lower bound on $R$ and truncate
+each path at its first visit to $R=R_0$, starting to its left.
+There $s$ is bounded above and bounded away from zero. Indeed if
+$L\to0$ at such an intersection then some endpoint of the segment
+has $L\to0$ and approaches $P$. By the common witness and the two
+successive steps this also holds at the other endpoint, impossible
+at fixed $R_0$. These statements are uniform for all sufficiently
+large $n$, by the same compactness argument.
+
+For each family take the smallest limit of the terminal $s$ over
+paths starting at designated nodes tending to $P$ as $n\to\infty$.
+Such paths exist by the root property, and the limits form a compact
+set by a diagonal selection. Any two values obtained from different
+parities differ by a factor of at least $\mu$ by \eqref{order}.
+Choose one family whose minimum is less than $\mu$ times the
+infimum over all families. Its minimum is strictly smaller than
+that of \emph{every} family of the other parity. Call its designated
+$P$ label the winner and the other label the loser for this comparison.
+Fix this winning family once for the comparison, independently of
+the losing $j$.
+
+\subsection{A crossing at the required scale}
+Fix any losing family and any sequence of nodes $x$ with its losing
+label tending to $P$. For sufficiently late terms take the truncated
+losing path from $x$. Its terminal $s$ is above the midpoint of the
+two minima. Choose a winning path with terminal $s$ below this
+midpoint and starting strictly to the left of the entire losing path.
+Its tree index can be chosen arbitrarily large.
+
+There is a point $w$ on the winning path at $R=R_x$ with
+$s_w<s_x$, followed by a portion staying in $R_u\ge R_x$ until
+either the terminal point or a return to $R_x$ with $s_u>s_x$.
+Here is the planar argument. For a vertical segment from $L=0$ up
+to a point of the losing path, count signed crossings of the winning
+path, rightwards positive. This number is one. Indeed, it is one
+just before the right endpoint, where only the last segment enters
+the count. It stays constant as the top moves back to $x$, since
+neither end of the vertical segment touches the winning path.
+Explicitly one may count at generic abscissas, since crossings
+continue or cancel in pairs on passing a vertex. A vertical edge
+counts through the nonvertical edges at its ends. Thus just to the
+right of $R_x$, counting up to height $L_x$, some rightward
+crossing below $L_x$ is followed by a leftward crossing above it
+or by no return. Otherwise each positive contribution would cancel.
+This count is unchanged by the small shift since the paths are
+disjoint at $x$. Let the shift decrease to zero on these two finite
+polygonal paths and take a limit of closed subpaths. Disjointness
+preserves both strict comparisons.
+
+Write $v_u=h_u^+/R_u$ also for interpolated points. At a return
+as above, $v_u\le v_x$ by \eqref{order}, since $x$ is an actual
+node. At $R_0$ the value is bounded. When $R_u\to0$ on a winning
+segment, its endpoints and witness approach the poles. One endpoint
+has $R_i\to0$, hence $L_i\to0$ by \eqref{gap}, and we again use
+the two successive steps. This applies to $w$ and whenever $v_u$
+tends to infinity. In such limits
+\begin{equation}\label{sv}
+ s_u v_u\le K
+\end{equation}
+for a constant depending only on the winning family.
+In fact at each endpoint $s_i\le T$ and $v_i T=O(1)$.
+For the latter bound multiply the witness inequality
+$\epsilon_j r_y^2\le C'(h_y^++L_y)$ by $h_i^+$ and use
+\eqref{ordinary}. The same bounds follow by weighted averaging
+along the segment. This is where it matters that the winning
+parameter is fixed before the losing one is made small.
+
+\section{Constraints on the fifth label}\label{sec:fifth}
+
+We use the winning path to bound a direction which carries no
+quadrant label. Fix a losing family with parameter $\epsilon=\epsilon_j$.
+By signs and permutations put its designated nodes in the first
+row of \eqref{types}. Let $x$ be a losing node approaching $P$,
+let $y$ be a designated ordinary node joined to it by a tree edge,
+and let $z$ be any fifth node joined to $x$ by a tree edge.
+Neither choice has to point from parent to child. With the point
+$w$ just found, write
+\[
+ \pi_x=(R,pR),\quad \pi_y=(-T,qT),\quad
+ \pi_w=(R,-p'R),\qquad \pi_z=(z_1,z_2),\qquad
+ \Delta=(h_w-h_x)/R .
+\]
+Throughout this section limits are taken first for fixed families.
+
+\begin{lemma}\label{fifth}
+We have $r_z>0$, $h_y>0$, $\Delta>0$ for all sufficiently late
+terms and
+\begin{align}
+ \Delta h_y/T &\ge (p+p')q-o(1),\qquad v_x\le(1-\delta)v_w ,
+       \label{height}\\
+ \Delta |h_z| &\le -(p+p')z_2+o(r_z) &&(h_z<0),\label{negative}\\
+ z_2 &\le (C_0\sqrt\epsilon+o(1))r_z &&(h_z\ge0),\label{positive}\\
+ s_x+L_z/(2R)+z_1+p z_2&\le C_0(-z_2)^+ +o(r_z)
+       &&\text{in both cases}.\label{both}
+\end{align}
+Here $\delta>0$ and $C_0$ can be chosen independently of the
+losing family.
+\end{lemma}
+
+\begin{proof}
+Subtract $N(x,y)=o(RT)$ from $N(w,y)\ge0$, using
+$L_w\le L_x$ and $A_xA_y=o(RT)$. This gives the first inequality
+in \eqref{height}. A nonpositive $h_y$ is impossible since
+$h_y^-=O(L_y)$, $L_y=O(RT)$ and $h_w-h_x=o(1)$.
+Also $v_x h_y/T\le1-pq+o(1)$ by \eqref{identity}. Thus
+$h_w>0$ even if $h_x<0$, since then
+$|h_x|h_y=o(RT)$. The uniform slope bounds give the second
+inequality in \eqref{height} for some fixed $\delta>0$.
+
+We record how the axial term of \eqref{identity} behaves under
+subtraction. On the $P$ side let $h_i e+F\pi_i$ denote the
+component of the displacement in $d^\perp$, where $e\ne0$ is
+fixed and $F$ is linear. Thus, at actual nodes,
+\begin{equation}\label{axial}
+ A_i-A_i^2/4=|h_i e+F\pi_i|^2+L_i,\qquad
+ f(t)=2(1-\sqrt{1-|e|^2t^2}).
+\end{equation}
+The function $f$ is convex near zero. Let $\alpha=v_x/v_w$ and
+$\alpha'=(1+\alpha)/2$. For every $\alpha\le u\le1$ we have
+\begin{equation}\label{cancel}
+ A_x-u A_w\le C_2(R^2+L_x).
+\end{equation}
+Indeed, for arbitrarily small fixed $\nu>0$,
+\[
+ A_x\le(|e|^2+\nu)(h_x^+)^2+O_\nu(R^2+L_x),\qquad
+ A_w\ge(|e|^2-\nu)h_w^2-O_\nu(R^2).
+\]
+The first follows by expansion of \eqref{axial} and
+$h_x^-=O(L_x)$. The second follows by convexity of the squared
+norm under interpolation. Since $\alpha\le1-\delta$,
+$(|e|^2+\nu)\alpha^2\le(|e|^2-\nu)\alpha$ for small $\nu$.
+
+Put $B_z=L_z/(2R)$ and $S=s_x+B_z$. Subtract $u N(w,z)$
+from $N(x,z)$ and divide by $2R$. Use \eqref{tol},
+\eqref{cancel} and $s_w\le s_x$ to get
+\begin{align}
+ &(1-u)(S+z_1+p z_2)+u(p+p')z_2
+       +(h_x/R-u v_w)h_z \notag\\
+ &\hspace{35mm}\le o(S)+O((R+s_x)A_z).
+ \label{eliminate}
+\end{align}
+
+For $h_z<0$ take $u=\alpha'$. The height term on the left is
+at least $(\delta/2)v_w|h_z|$. By \eqref{coordinate},
+\[
+ (R+s_x)A_z=o(r_z+S+v_w|h_z|).
+\]
+In fact $R=O(v_x+s_x)$ by the height lower bound on the $P$
+side, which handles $R h_z^2$. Hence $S+v_w|h_z|=O(r_z)$,
+forcing $r_z>0$ since $S>0$. Take $u=1$ in \eqref{eliminate}
+for \eqref{negative} and $u=\alpha$ for \eqref{both}, where
+the residual term $-h_x^- h_z/R$ is $o(s_x)$.
+
+For $h_z\ge0$ use \eqref{fifthbound} and \eqref{coordinate},
+absorbing $O(D_z^4)$, to obtain
+\[
+ h_z\le C_3\epsilon(r_z^2+L_z^2),\qquad A_z=O(r_z^2+L_z).
+\]
+Now $u=\alpha$ in \eqref{eliminate} gives $S=O(r_z)$, again
+forcing $r_z>0$, and proves \eqref{both}. In particular
+$A_z=o(r_z)$ and $h_z\le C_3\epsilon(1+o(1))r_z^2$.
+
+For the sharper bound \eqref{positive} put
+$W=\max\{v_x,1/(\sqrt\epsilon\,r_z)\}$. If $v_w\le W$ take
+$u=w$, now using $u$ to denote a point on the winning path.
+Otherwise follow the portion found in Section~\ref{sec:paths} to
+a point $u$ with $v_u=W$. This is possible by its terminal bound
+and continuity, since $W\to\infty$. In the first case $s_u\le s_x$.
+In the second $s_u\le K\sqrt\epsilon\,r_z$ by \eqref{sv}.
+In both cases $R_u\ge R$, $h_u>0$ and the endpoints of the
+segment containing $u$ tend to $P$.
+
+For such a point $u$, $A_u/R_u\ge A_x/R-o(1)$.
+Indeed \eqref{axial} gives
+$A_i=f(h_i)+O(|h_i|r_i+r_i^2+L_i)$ at actual nodes. The errors
+average to $o(R_u)$ because $s_u=o(1)$ and $r_i\asymp R_i$.
+By convexity $A_u\ge f(h_u)-o(R_u)$, while
+$A_x\le f(h_x^+)+o(R)$. Now $v_u\ge v_x$, and $f(t)/t$
+is nondecreasing for $t>0$ near zero.
+Write $\pi_u=(R_u,-p'_uR_u)$ and subtract $N(x,z)/(2R)$
+from $N(u,z)/(2R_u)$. Dropping the nonpositive difference of
+the $L_z$ terms gives
+\[
+ (p+p'_u)z_2\le s_u-s_x+(v_u-h_x/R)h_z+o(r_z)
+            \le ((K+C_3)\sqrt\epsilon+o(1))r_z .
+\]
+Here $v_u-h_x/R\le 1/(\sqrt\epsilon\,r_z)+O(s_x)$.
+Since $p+p'_u\ge 2a$, this proves \eqref{positive}.
+\end{proof}
+
+\section{Excluding two losses at one quadrant}\label{fin:section}
+
+\begin{lemma}\label{fin:twoloss}
+No ordinary target label on the $P$ side loses both comparisons.
+\end{lemma}
+
+\begin{proof}
+Suppose one label loses twice. By a signed permutation of the axes
+let its quadrant be $(+,+)$. Fix the two winning families. We shall
+choose one sufficiently large $j$ on the losing side and work in
+its finite trees as $n\to\infty$.
+
+\smallskip
+\noindent\emph{Four steps.}
+Consider a block of four tree edges. The signs below the vertices
+specify the quadrants of the projections.
+\begin{equation}\label{fin:block}
+ \underbrace{m}_{(-,-)}\;-\;
+ \underbrace{z}_{\text{fifth}}\;-\;
+ \underbrace{x}_{(+,+)}\;-\;
+ \underbrace{y}_{(-,+)}\;-\;
+ \underbrace{u}_{(-,-)}.
+\end{equation}
+Starting near $P$, we can construct such a block by following
+children from $m$ to $u$ or from $u$ to $m$. Indeed, the prescribed
+children exist near the poles, and convergence to a pole propagates
+through any fixed number of edges by compactness and uniqueness of
+the neighbour of each pole.
+We first argue along sequences of blocks tending to the poles.
+Any resulting eventual inequality holds for all sufficiently late
+trees whenever the starting vertex is sufficiently close to $P$.
+Otherwise we could take violations with $n\to\infty$ and starting
+distances tending to zero. The same observation applies to pairs
+of blocks with both starting distances small. By \eqref{tol} we
+can use \eqref{almost} on every tree edge, and we also have
+\eqref{ordinary} on ordinary edges.
+
+Write
+\[
+ \pi_x=R(1,p),\qquad \pi_y=T(-1,q),\qquad \pi_z=(Z_1,Z_2),
+\]
+and for $i=m,u$ use the second coordinate to normalize the height,
+\[
+ \pi_i=R_i(-1,-p_i),\qquad V_i=\frac{v_i}{p_i}=\frac{h_i^+}{p_i R_i}.
+\]
+Here $R,T,R_i>0$ and $p,q,p_i\in[a,b_*]$ as in \eqref{types}.
+Apply Lemma~\ref{fifth} at $x$ to its edge with $z$, first in
+these coordinates using $y$, then with the axes exchanged using
+the $(+,-)$ child of $x$ in the original coordinates. Both
+comparisons use the same $z$, whether it is a parent or a child.
+Thus $r_z>0$ and, for $k=1,2$,
+\[
+ Z_k\le (C_0\sqrt{\epsilon_j}+o(1))r_z,\qquad
+ Z_k\le o(r_z)\quad\text{if }h_z<0.
+\]
+Take the larger of the two constants $C_0$, independent of $j$
+since the winners are fixed.
+Choose $j$ so large that
+$C_0\sqrt{\epsilon_j}<a/(3\sqrt{2}\,b_*)$.
+One coordinate is then at most $-r_z/\sqrt{2}$, so for some $c>0$
+\begin{equation}\label{fin:angle}
+ d_z(t):=-Z_2-Z_1/t\ge c r_z\qquad(a\le t\le b_*).
+\end{equation}
+In particular $\pi_m\cdot\pi_z\ge c r_m r_z$ and
+$\pi_x\cdot\pi_z\le-c r_x r_z$, after decreasing $c$.
+These bounds also hold with $m$ or $x$ from a different block.
+Henceforth constants may depend on the fixed $j$.
+
+\smallskip
+\noindent\emph{The slope alternative.}
+For the comparison with $(+,-)$ write $\pi_w=R(1,-p')$ for the
+winning projection and put $\Delta=(h_w-h_x)/R$.
+By \eqref{height} and \eqref{negative}, $\Delta>0$, $W=h_y/T>0$ and
+\[
+ \Delta W\ge(p+p')q-o(1),\qquad
+ \Delta |h_z|\le -(p+p')Z_2+o(r_z)\quad(h_z<0).
+\]
+Here $y$ may be the parent of $x$. The subtraction proving
+\eqref{height} works with this $y$ even when $w$ was found using
+the child of $x$ with the same label.
+On the ordinary edge $u,y$, divide \eqref{identity} by $2p_u R_uT$.
+Since $N(u,y)\le L_u+L_y$, $A_u A_y=o(R_uT)$ and
+$h_u^-h_y=O(L_u h_y)=o(R_uT)$, we get
+\[
+ V_u W\le q-1/p_u+o(1)\le(1-b_*^{-2})q+o(1).
+\]
+For $h_z<0$, bounding $V_u/\Delta$ by the ratio of the two
+bounds involving $W$ yields
+$V_u|h_z|\le(1-b_*^{-2})(-Z_2)+o(r_z)$.
+As $Z_1\le o(r_z)$ in this case, \eqref{fin:angle} gives, with
+$\theta=1/(4b_*^2)$,
+\begin{equation}\label{fin:upper}
+ V_u h_z^-\le(1-3\theta)d_z(p_m).
+\end{equation}
+This holds trivially for $h_z\ge0$.
+
+For the edge $m,z$ put $H_*=h_m^+$. The same distance identity gives
+\begin{equation}\label{fin:axial}
+ \begin{aligned}
+ &\tfrac34(L_m+L_z)+2p_mR_m d_z(p_m)+2H_* h_z^+\\
+ &\qquad\le 2H_* h_z^-+C H_*^2 r_z^2+
+ o(L_m+L_z+R_m r_z+H_*|h_z|).
+ \end{aligned}
+\end{equation}
+Indeed $N(m,z)\le (L_m+L_z)/4$ and $h_m^-=O(L_m)$. In the product
+$A_m A_z=O((r_m^2+h_m^2+L_m)(r_z^2+h_z^2+L_z))$,
+terms containing a deficit are $o(L_m+L_z)$, and
+$r_m^2r_z^2=o(R_m r_z)$. Also
+$(r_m^2+h_m^2)h_z^2=o(H_*|h_z|+L_m)$ since
+$r_m^2=O(H_*+L_m)$. This leaves the displayed quadratic term.
+Absorbing the errors using \eqref{fin:angle} gives
+$L_m+R_mr_z\le C H_*$, in particular $h_m>0$.
+
+Call a block exceptional if the contraction
+\begin{equation}\label{fin:contraction}
+ V_u\le(1-\theta)V_m
+\end{equation}
+fails. Then \eqref{fin:upper} gives
+$V_m h_z^-\le(1-2\theta)d_z(p_m)$.
+Thus $2h_m h_z^-$ is at most a fraction $1-2\theta$ of the angular
+term in \eqref{fin:axial}. The remaining fraction controls both
+$R_m r_z$ and $h_m h_z^-$. Absorbing the errors gives
+$L_m+L_z+R_m r_z+h_m|h_z|\le C h_m^2 r_z^2$. In particular,
+\begin{equation}\label{fin:exception}
+ V_m h_m r_z\ge c,\qquad
+ |h_z|\le C h_m r_z^2,\qquad L_z\le C h_m^2 r_z^2.
+\end{equation}
+
+\smallskip
+\noindent\emph{Following children from $m$ to $u$.}
+We claim that $V_m\to\infty$ along every sequence of $(-,-)$
+nodes tending to $P$. Suppose instead that $V_m\le B$ along a
+subsequence. Choose a fixed $\rho>0$ so small that in all late trees
+each $m$ with $D_m<\rho$ starts a block as above, with
+$L_m\le C h_m$, and that $V_m\le B$ rules out
+\eqref{fin:exception}. This is possible since $h_m r_z\to0$.
+Follow successive blocks, using $u$ as the next $m$, until the first
+$D_u\ge\rho$. The marking round strictly decreases at each step,
+so the path stops. The number of blocks tends to infinity by
+propagation through fixed numbers of edges. By \eqref{fin:contraction}
+the last block starts with $V_m\to0$, so $h_m\to0$ and $L_m\to0$.
+Uniqueness of the neighbour of $Q$ gives $m\to P$, hence $u\to P$,
+contrary to the stopping rule.
+
+\smallskip
+\noindent\emph{Comparing exceptional blocks.}
+We now read \eqref{fin:block} from $u$ to $m$. In this order
+\eqref{fin:contraction} forces growth. At an exceptional block we
+know instead that $V_m r_z\to\infty$ by \eqref{fin:exception}.
+To use this bound we must control how large $r_z$ can become.
+
+On an exceptional block, $A_z\asymp r_z^2$ by \eqref{fin:exception},
+$A_z=O(r_z^2+h_z^2+L_z)$ and $r_z=O(D_z)$. Put
+$\ell(z)=L_z/A_z$. Take two exceptional blocks, numbered $0,1$,
+in the same tree. Write $t_k=r_{z_k}$ for $k=0,1$.
+We claim that for sufficiently large fixed constants $\kappa,M$,
+\begin{equation}\label{fin:drop}
+ t_1>\kappa t_0,\quad V_{u_1}t_0\ge M
+ \quad\Longrightarrow\quad
+ \ell(z_1)<\ell(z_0).
+\end{equation}
+The ordinary edges $x,y$ and $u,y$ give $s_x=O(T)$ and $V_uT=O(1)$.
+For the latter bound, multiply $T^2=O(h_y^++L_y)$ by $h_u^+$
+and use $h_u^+h_y^++L_y=O(R_uT)$.
+Thus the second hypothesis gives
+\begin{equation}\label{fin:small}
+ L_{x_1}\le (C/M)r_{x_1}t_0.
+\end{equation}
+
+For $i=m_0,x_1$ use the convex function $f$ of \eqref{axial}.
+Taking the small root there gives
+\[
+ A_i=f(h_i^+)+O(L_i)+o(r_i),
+\]
+since $h_i^-=O(L_i)$ and the terms involving $\pi_i$ are
+$O((|h_i|+r_i)r_i)$. Define two concave functions near zero by
+\[
+ F_k(t)=\ell(z_k)+2t h_{z_k}/A_{z_k}-f(t)/2
+ \qquad(k=0,1).
+\]
+The same $f$ occurs in both functions. This will let us compare
+the heights first and then cancel $f$ by subtraction.
+For all four pairings the distance identity becomes
+\begin{equation}\label{fin:pair}
+ \frac{N(i,z_k)}{A_{z_k}}=
+ F_k(h_i^+)+\frac{2\pi_i\cdot\pi_{z_k}}{A_{z_k}}
+ +(1+o(1))\frac{L_i}{A_{z_k}}+o(r_i/t_k).
+\end{equation}
+Replacing $h_i$ by $h_i^+$ in the height product costs $o(L_i)$
+before division. The left side is always nonnegative and is
+at most $L_i/(4A_{z_k})$ on the two tree edges by \eqref{almost}.
+
+Write $m=m_0$, $x=x_1$. By \eqref{fin:angle} and \eqref{fin:pair},
+\[
+ \begin{aligned}
+ F_0(h_m)&\le -c(r_m/t_0+L_m/t_0^2),&
+ F_1(h_m)&\ge -C(r_m/t_1+L_m/t_1^2),\\
+ F_0(h_x^+)&\ge c r_x/t_0-C L_x/t_0^2,&
+ F_1(h_x^+)&\le C r_x/t_1 .
+ \end{aligned}
+\]
+Here the upper bounds use tree edges and the lower bounds use the
+two cross pairs.
+Choose $M$ large enough in \eqref{fin:small} to retain at least half
+the positive term in the lower bound for $F_0(h_x^+)$. Then choose
+$\kappa$ large enough that
+\[
+ F_0(h_m)<0<F_0(h_x^+),\qquad
+ (F_1-F_0)(h_m)>0>(F_1-F_0)(h_x^+).
+\]
+Since $F_0(0)\ge0$ and $h_m>0$, concavity gives $0\le h_x^+<h_m$.
+Thus the affine function $F_1-F_0$ is increasing and strictly
+negative at zero, where its value is $\ell(z_1)-\ell(z_0)$.
+This proves \eqref{fin:drop}.
+
+\smallskip
+\noindent\emph{Following children from $u$ to $m$.}
+Choose a new fixed $\rho>0$ small enough that in all sufficiently
+late trees every $(-,-)$ node $u$ with $D_u<\rho$ starts such a block,
+all exceptional ones satisfy $V_m r_z\ge \kappa M$, and \eqref{fin:drop}
+applies to any two of them. Within this neighbourhood
+$V_u\to\infty$ implies $u\to P$,
+since $R_u\to0$ and $L_u=O(R_uT)$.
+
+Start with $u\to P$, obtainable from the ordinary root in at most
+two steps. Follow blocks, using $m$ as the next $u$, until the first
+$D_m\ge\rho$. Again the decreasing marking rounds force a stop.
+Record the first exceptional block, if any. After a record of radius
+$t_0=r_{z_0}$, record the next exceptional block with $r_z>\kappa t_0$,
+and repeat.
+
+From just after a record up to and including the start of the next
+record, or to the end if there is none, we have $V_u\ge M/t_0$.
+Indeed the record itself gives $V_m\ge \kappa M/t_0$, each unrecorded
+exceptional block gives $V_m\ge \kappa M/r_z\ge M/t_0$, and every
+nonexceptional block gives $V_m\ge V_u$. Thus \eqref{fin:drop}
+applies at successive records and their values of $\ell$ strictly
+decrease.
+
+The initial slope tends to infinity by the first traversal argument.
+Up to the start of the first record it can only increase. Hence on
+paths with records the first recorded block tends to the poles, and
+its $\ell(z)=O(h_m^2)$ tends to zero. All recorded values therefore
+tend uniformly to zero. Since $A_z$ is bounded, $L_z\to0$ uniformly
+at the records, so all recorded $z$ tend uniformly to $Q$ by
+compactness and uniqueness of the neighbour of $P$. In particular
+all recorded radii tend uniformly to zero. The bound $V_u\ge M/t_0$
+between records now shows that even the last block starts with
+$V_u\to\infty$. The same holds on paths without records by
+\eqref{fin:contraction}. Thus $u\to P$ in the last block, forcing
+$m\to P$ in four steps and contradicting $D_m\ge\rho$.
+\end{proof}
+
+\section{The four comparisons}\label{sec:conclude}
+
+To complete the proof of Theorem~\ref{extension}, fix the winners
+in the four comparisons between ordinary $P$ labels of opposite
+parities. By Lemma~\ref{fin:twoloss} each label loses exactly once,
+since there are four losses. Thus the two labels of the first
+parity lose to different labels. In suitable signed coordinates,
+$(+,+)$ loses to $(+,-)$ and $(-,-)$ loses to $(-,+)$.
+
+Fix any family of the first parity. Starting at the root, reach an
+ordinary $P$ node, take its fifth child $z$ and use \emph{both}
+children $x_+,x_-$ of $z$. All approach the poles. For
+$\sigma=+1,-1$ multiply both axes by $\sigma$ to put $x_\sigma$
+in the first quadrant. With a designated ordinary child of $x_\sigma$
+as $y$, Lemma~\ref{fifth} applies to the same $z$ in both comparisons.
+In the original coordinates it gives $r_z>0$ and
+\[
+ \sigma z_2\le (C_0\sqrt{\epsilon_j}+o(1))r_z,\qquad
+ \sigma z_1+p_\sigma\sigma z_2\le C_0(-\sigma z_2)^++o(r_z).
+\]
+Use the larger of the two constants, independent of $j$. Thus
+$|z_2|\le(C_0\sqrt{\epsilon_j}+o(1))r_z$ and
+$|z_1|\le (b_*+C_0)|z_2|+o(r_z)$. Since $r_z\le |z_1|+|z_2|$,
+division and passage to the limit first in $n$, then in $j$,
+give a contradiction. This proves Theorem~\ref{extension}.
+\hfill$\square$
+
+\section{Quadrants for a minimizing chord}\label{sec:angles}
+
+\subsection{The extremal chord and its projection plane}
+
+Let $X\subset\mathbb R^4$ be compact of diameter one, with
+$|x|^2\le 0.36635$ for every $x\in X$. An edge means a pair at
+distance one. For any edge $PQ$, ordered so that $|P|\le |Q|$, put
+\[
+ F(P,Q)=\min\{|y|^2: |y-P|\ge1,\ |y-Q|\ge1\}.
+\]
+Write $d=Q-P$ and $m=(P+Q)/2=Jd-he$, where $J,h\ge0$
+and $e$ is a unit vector perpendicular to $d$, arbitrary
+if $h=0$. Write $s=\sqrt3/2$ and $c=m+se$.
+
+\begin{lemma}\label{ang:poles}
+We have $F(P,Q)=J^2+(s-h)^2$, attained at $c$, and every minimizer is
+at distance one from both endpoints. An edge minimizing $F$ exists.
+For such an edge, any edge $xz$ satisfying
+\[
+ \min(|x|^2,|z|^2)\ge |P|^2,\qquad |x|^2+|z|^2\ge |P|^2+|Q|^2
+\]
+has the same unordered pair of squared norms as $PQ$.
+Every edge from $E=\{x\in X:|x-c|>1\}$ ends in $\{|x-c|<1\}$.
+\end{lemma}
+
+\begin{proof}
+Since $J^2+J+h^2\le0.11635$, we have $J<0.117$ and $h<0.342$.
+A nearest common exterior point exists by coercivity and must lie
+on at least one sphere since the origin is infeasible. If only the
+sphere about $P$ is active, this point must be the local minimum
+$P-P/|P|$ on that sphere. But
+$(-P/|P|)\cdot d=(1/2-J)/|P|>1/2$, placing it inside the other ball.
+The same argument applies at $Q$. On the intersection, the points are
+$m+s v$ for unit $v\perp d$, giving the formula and hence continuity
+on the compact edge set. For a minimizing edge, if an edge from $E$
+ended at distance at least one from $c$, then $c$ would also minimize
+for that edge, contradicting the two active constraints.
+
+For squared norms $a,b$ put $j=(b-a)/2$,
+$w^2=(a+b)/2-1/4-j^2$. The formula reads
+$F=(a+b)/2+1/2-2s w$ with $w\ge0$.
+Decrease the two squared norms of $xz$ coordinatewise until their sum
+equals the sum for $PQ$, keeping both at least $|P|^2$. Now
+$|j|\le J$, so $w\ge h$ and the formula gives at most $F(P,Q)$, with
+equality only for the same unordered pair. On the segment increasing
+back to the original values, $|j|\le0.117$ by the endpoint bounds,
+$w^2\le0.11635$, and $w^2$ has positive partial derivatives
+$1/2\pm j$. Wherever $w>0$ both derivatives of the formula,
+$1/2-s(1/2\pm j)/w$, are negative. Thus any nontrivial increase
+strictly decreases the formula, even starting at $w=0$, a contradiction.
+\end{proof}
+
+Fix such a minimizing $PQ$. Use the coordinates
+\[
+ T=\{d,e\}^{\perp},\qquad x-m=t_xd+u_x e+\pi_x,\qquad \pi_x\in T.
+\]
+Set $\delta_x=|x-m|^2-1/4$ and $\gamma_x=1/2-\delta_x$.
+Then $E=\{x\in X:u_x<\delta_x/\sqrt3\}$. The two endpoint distance
+bounds give $|t_x|\le1/2$, $\gamma_x\pm t_x\ge0$ and $u_x\le s$.
+
+\begin{lemma}\label{ang:arcs}
+Consider a family of pairs of nonzero planar vectors $(\xi_i,\zeta_i)$
+with $e_i=\cos\angle(\xi_i,\zeta_i)\ge0$. Suppose for all ordered $i,j$
+\[
+ \cos\angle(\xi_i,\zeta_j)\ge-m_{ij},\qquad e_i+e_j+m_{ij}\le L\le0.19.
+\]
+The starting angles of four closed quadrants for which some pair
+shares a quadrant, modulo $\pi/2$, are covered by at most two closed
+arcs of length $\arcsin L$ each, provided the family is nonempty.
+\end{lemma}
+
+\begin{proof}
+Taking $i=j$ gives $e_i\le L$. Write $\rho=\arcsin L$ and
+$\omega_i=\arcsin e_i$. Treat the pairs for which the turn from
+$\xi_i$ to $\zeta_i$ is $\pi/2-\omega_i$, reflecting the plane for
+the other class. With $\theta_i=\arg\xi_i$, the forbidden interval is
+$[\theta_i-\omega_i,\theta_i]$ modulo $\pi/2$, and
+$\sin(\theta_j-\theta_i-\omega_j)\le m_{ij}\le L$.
+Ordering two angles so their difference modulo $2\pi$ lies in $[0,\pi]$
+shows it is at most $2\rho$ or at least $\pi-\rho$. Thus modulo $\pi$
+all angles have representatives $\theta_i'$ within $2\rho$ of one
+fixed member. Put $\Delta=\theta_j'-\theta_i'$.
+
+If $\theta_j-\theta_i\equiv\Delta\pmod{2\pi}$, then $5\rho<\pi/2$ gives
+\[
+ \Delta+\omega_i\le\arcsin(L-e_i-e_j)+\omega_i+\omega_j\le\rho .
+\]
+For the last inequality maximize $\arcsin e_i+\arcsin e_j$ at fixed
+sum on $[0,L]^2$. By convexity one argument can be taken to be $0$
+or $L$, and the claim follows by convexity or oddness, respectively.
+In the other parity the reversed inequality gives
+$\sin(\Delta+\omega_i)\le m_{ji}\le L$, again sufficient.
+Thus every right endpoint is at most $\rho$ plus any left endpoint
+of the lifted intervals, proving the claim by taking the infimum and
+supremum and projecting back.
+\end{proof}
+
+\subsection{Avoiding all ordinary edges}
+
+\begin{lemma}\label{ang:quadrants}
+Suppose in addition that $P,Q$ are each other's only neighbours in
+$X$. Put $Y=X\setminus(E\cup\{P,Q\})$. The starting angles modulo
+$\pi/2$ for which one of the four closed quadrants in $T$ contains
+both projections of an edge in $Y$ can be covered by countably many
+closed arcs of total length less than $1.567$. In particular a set of
+positive length of starting angles separates every such edge.
+Here the zero vector belongs to all quadrants.
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction to positive parameters.}
+For $x,z\in X$ direct expansion gives
+\begin{equation}\label{ang:identity}
+ 1-|x-z|^2=\sum_{\pm}(\gamma_x\pm t_x)(\gamma_z\pm t_z)
+       +2(u_xu_z-\delta_x\delta_z+\pi_x\cdot\pi_z).
+\end{equation}
+On $Y$ we have $\gamma_x>|t_x|$ by the neighbour hypothesis, and
+$u_x\ge\delta_x/\sqrt3$. Consider just edges $xz$ in $Y$ with
+$\pi_x\cdot\pi_z\ge0$. Both $\delta$'s cannot be negative by the
+triangle inequality about $m$. If $\delta_x\le0\le\delta_z$, then
+\[
+ 0=\gamma_z+2t_xt_z+2u_xu_z-\delta_x+2\pi_x\cdot\pi_z>0
+\]
+since $\gamma_z>|t_z|$ and $2u_xu_z-\delta_x\ge(u_z/s-1)\delta_x\ge0$.
+Thus both $\delta$'s are positive. By \eqref{ang:identity} the two
+ratios $u_i/\delta_i$ are at least $1/\sqrt3$ and have product less
+than one. In particular $|\pi_i|^2\ge1/4+\delta_i-3\delta_i^2-\gamma_i^2
+=4\delta_i\gamma_i>0$.
+Also $|t_x+t_z|<\delta_x+\delta_z$. Indeed if the positive bound
+fails then $\gamma_x+t_x\ge2\delta_z$ and
+$\gamma_z+t_z\ge2\delta_x$, contradicting \eqref{ang:identity},
+and the negative bound follows likewise.
+
+We can order the endpoints so that
+\begin{equation}\label{ang:ratios}
+ 2h\ell>1-2J,\qquad \ell=u_z/\delta_z,\qquad
+ 1/\sqrt3\le k=u_x/\delta_x<1/\ell .
+\end{equation}
+Otherwise $\delta_i-2hu_i\ge2J\delta_i$ at both ends. Since
+$|i|^2=|m|^2+1/4+2Jt_i+\delta_i-2hu_i$, both norms are at
+least $|P|$ and the sum of their squares is strictly larger than for $PQ$
+by the bound on $|t_x+t_z|$ if $J>0$. For $J=0$ strictness follows
+from $2h<1$ and the product bound. This violates Lemma~\ref{ang:poles}.
+If there are no edges under consideration we are done, so henceforth $h>0$.
+
+\emph{A common bound for all edges.}
+Define
+\[
+ H=2\sqrt3h,\qquad M=0.11635-J^2-H^2/12,\qquad
+ C=1-\frac{H^2}{3(1-2J)}-2M .
+\]
+Here $M\ge J$, and $\ell<\sqrt3$ gives $\lambda=H/(1-2J)-1>0$.
+With $A=M+J$, $B=M-J$, $\alpha=1.54$ and $\beta=3.91$, we have
+\begin{equation}\label{ang:budget}
+ A\ge B\ge0,\qquad \alpha A+\beta B\le W:=0.185-\lambda,\qquad
+ C\ge0.534+A/2+3B/2 .
+\end{equation}
+Indeed $(H-1.1)^2\ge0$ yields $H-1\le0.185-5.45M$. Hence
+$\lambda(1-2J)\le0.185-5.45M+2J$, first giving $\lambda\le0.185$
+and then $\lambda\le0.185-5.45M+2.37J$. The last bound in
+\eqref{ang:budget} follows on multiplying by $1-2J$, with surplus
+$0.0006+0.068J+2J^2+8JM$.
+
+For each edge set
+\[
+ a=\frac{\gamma_x+t_x}{2\delta_x},\quad b=\frac{\gamma_x-t_x}{2\delta_x},
+ \quad v=\frac{\gamma_z+t_z}{\delta_z},\quad w=\frac{\gamma_z-t_z}{\delta_z},
+ \quad D=1-\ell/\sqrt3 .
+\]
+Set $g=k-1/\sqrt3$. We have $1-2hk\ge C+2M$ by \eqref{ang:ratios}. Substituting
+$t_x=(a-b)\delta_x$ and $2\delta_x=1/(1+a+b)$ in the bound on $|x|^2$
+gives
+\begin{equation}\label{ang:ab}
+ 2Ab+2Ba\ge C.
+\end{equation}
+In particular $W>0$. Put
+\[
+ U=\delta_x/|\pi_x|,\qquad V=\delta_z/|\pi_z|,\qquad
+ f=D/\ell\in(0,f_*],\qquad f_*=\lambda/\sqrt3 .
+\]
+Index the edges by $i$. For $\xi_i=\pi_{x_i}$ and $\zeta_i=\pi_{z_i}$,
+\eqref{ang:identity} gives the first inequality of Lemma~\ref{ang:arcs}
+with
+\begin{equation}\label{ang:cross}
+ m_{ij}=U_iV_j\ell_j\left(g_i+\frac{a_i v_j+b_i w_j}{\ell_j}-f_j\right),
+ \qquad e_i=-m_{ii}\ge0 .
+\end{equation}
+Thus $g\ell+av+bw\le D$. Expanding the lengths gives
+\[
+ U^{-2}=4(1+a)(1+b)-1-k^2,\qquad
+ V^{-2}=6D-3D^2+2(v+w)+vw .
+\]
+Set $Z=12^{-1/4}$ and $y=D/v\ge a$. Since $k<1$ by
+\eqref{ang:ratios} and $\lambda\le0.185$, and
+$V^{-2}\ge(1-D)(6D+2v)$, we have
+\begin{equation}\label{ang:uv}
+ U\le\frac1{2\sqrt{b(1+a)}},\qquad
+ V\ell\sqrt f\le Z(1+1/(3y))^{-1/2}.
+\end{equation}
+
+\emph{Grouping by scale.}
+For each group below take $F_0=f_*R^{-2n}$ and restrict
+$F_0/R^2\le f\le F_0$. All scale indices range independently over
+nonnegative integers. With $U_0>0$ as specified below, put
+\[
+ t_i'=\sqrt{f_i/F_0},\qquad p_i=U_i/U_0,\qquad
+ q_i=V_i\ell_i\sqrt{f_i}/Z,\qquad \sigma_i=(a_i v_i+b_i w_i)/D_i .
+\]
+Write $t=t_j'\in[1/R,1]$. The crucial cancellation in \eqref{ang:cross}
+gives
+\begin{equation}\label{ang:combine}
+ \begin{aligned}
+ \frac{e_i+e_j+m_{ij}}{U_0 Z\sqrt{F_0}}
+ &\le p_i\max(q_i,q_j/t)\\
+ &\quad+q_jt\left[p_j(1-\sigma_j)+p_i\left(\frac{a_i v_j+b_i w_j}{D_j}-1\right)\right].
+ \end{aligned}
+\end{equation}
+Indeed with $\mu_i=g_i/f_i\in[0,1-\sigma_i]$, the first term bounds
+$p_i[q_i t_i'(1-\mu_i-\sigma_i)+q_j(t_i')^2\mu_i/t]$.
+The remaining terms use $\mu_j\ge0$.
+Write $K=Z\sqrt{f_*}/2=\sqrt{\lambda/24}$.
+
+\emph{Both $a,b\ge3$.}
+Take $R=4$ and group $a\in[a_0,16a_0]$, $b\in[b_0,16b_0]$ with
+$a_0=3\cdot16^l$, $b_0=3\cdot16^m$. Use $U_0=\rho/(2\sqrt{a_0b_0})$
+where $\rho=0.867$ if $l=m=0$ and $\rho=1$ otherwise.
+For $r^2=\max(a_i/a_0,b_i/b_0)$ we have $p_i\le1/r$ by
+\eqref{ang:uv} and its swapped version, using $\sqrt{3/4}<0.867$
+when $l=m=0$. Also $p_j\le1$, and the cross numerator in
+\eqref{ang:combine} divided by $D_j$ is at most $r^2\sigma_j$.
+Maximizing over $\sigma_j\in[0,1]$ gives the upper bound
+\[
+ p_i(\max(q_i,q_j/t)-q_jt)+q_jt\max(1,p_i r^2)
+ \le 1/(rt)+t(r-1/r)\le4 .
+\]
+The first bound increases with $p_i$, and the last expression is
+separately convex on $[1,4]\times[1/4,1]$, so its corners suffice.
+Thus the bound $L$ for Lemma~\ref{ang:arcs} can be taken as
+$(4\rho K/3)4^{-n-l-m}$. These bounds sum to at most
+$(4K/3)[(4/3)^3-0.133(4/3)]<2.93K$.
+
+\emph{A small coordinate.}
+Suppose $a\le b$ and $a\le3$. The case $b\le a$, $b\le3$ interchanges
+$(a,v,A)$ with $(b,w,B)$. Whenever $a\le z$, \eqref{ang:ab} gives
+\[
+ b^{-1/2}\le I(A,B,z):=
+ \sqrt{\min\left\{\frac{2(A+B)}{C},\frac{2A}{C-2Bz}\right\}},
+\]
+omitting the second term if its denominator is nonpositive.
+Write $I=I(A,B,z)$, discarding empty groups if $I=0$.
+Take $b_0=R^{2m}/I^2$, $b\in[b_0,R^2b_0]$, $U_0=1/(2\sqrt{b_0})$.
+In the following table $N$ bounds \eqref{ang:combine}, so we use
+$L=NKI R^{-n-m}$. In the last row $b'=16^{-l}/80$.
+\[
+\begin{array}{c|ccc}
+ y & z & R & N\\ \hline
+ {[1/5,\infty)} &3&5.4&5.4\\
+ {[1/80,1/5]} &1/5&5.4&3.36\\
+ {[b'/16,b']} &1/5&4&5\sqrt{3b'}
+\end{array}
+\]
+Indeed $a\le y$. Put $r=\sqrt{b_i/b_0}$ and $s'=\sqrt{1+a_i}$.
+Then $p_i\le1/(rs')$, $p_j\le1$ and the cross ratio in
+\eqref{ang:combine} is at most $a_i/y_j+r^2\sigma_j$.
+As before maximize over $\sigma_j$, then increase $p_i$ to $1/(rs')$
+(the extra coefficient $q_jt a_i/y_j$ is nonnegative). For any upper
+bounds $c_i,c_j$ on $q_i,q_j$ the result is bounded by
+\begin{equation}\label{ang:corners}
+ \frac{\max(c_i,c_j/t)+c_j t\big(\max(rs',r^2)+((s')^2-1)/y_j-1\big)}
+ {rs'} .
+\end{equation}
+
+For the first two rows put $c_j=(1+1/(3y_j))^{-1/2}$ and use its
+largest value in the row for $c_i$. Only endpoints in
+$r\in[1,R]$, $t\in[1/R,1]$, $s'\in[1,\sqrt{1+z}]$ and $c_j$
+need checking. Indeed, taking the branches of the maxima separately,
+the expression is convex in $t$ and $c_j$ separately after substituting
+$1/y_j=3/c_j^2-3$. In $r$ use the combined maximum $\max(c_i,c_j/t)$,
+which is at least $c_jt$, so the coefficient of $1/r$ is nonnegative.
+In $s'$ each branch has the form $a's'+b''+c'/s'$ with $a'\ge0$,
+hence is convex or increasing. Direct substitution in
+\eqref{ang:corners} gives the following upper bounds for the
+maximum over the four $(r,t)$ corners.
+\[
+ \begin{array}{c|cc|cc}
+  &\multicolumn{2}{c|}{\text{first row}}&
+   \multicolumn{2}{c}{\text{second row}}\\
+  1/y_j &0&5&5&80\\ \hline
+  s'=1 &5.4&3.4&3.31&1.11\\
+  s'=\sqrt{1+z}&2.8&5.4&3.2&3.36
+ \end{array}
+\]
+Here the nonintegral radicals for $c_i,c_j$ are $\sqrt{3/8}$ and
+$\sqrt{3/83}$, and for $s'$ it is $\sqrt{6/5}$, so the entries can
+also be checked by bounding each between consecutive multiples of
+$10^{-5}$. In the last row put $\eta=\sqrt{y_j/b'}\in[1/4,1]$.
+Use $c_i=\sqrt{3b'}$, $c_j=\eta c_i$, $a_i/y_j\le\eta^{-2}$ and
+$s'\ge1$. Dividing \eqref{ang:corners} by $c_i$ gives at most
+\[
+ \frac{\max(1,\eta/t)+\eta t(r^2-1+\eta^{-2})}{r}\le5
+\]
+by separate convexity and the eight corners.
+
+Writing $I_z=I(A,B,z)+I(B,A,z)$, we have proved
+\begin{equation}\label{ang:sum}
+ \sum L\le K\big(2.93+8.14 I_3+7.36 I_{1/5}\big).
+\end{equation}
+Indeed the last two coefficients round up
+$5.4(27/22)^2$ and $3.36(27/22)^2+5\sqrt{3/80}(4/3)^3$.
+
+\emph{Checking the bounds by hand.}
+First $I_{1/5}\le1.302\sqrt{2W}$ by \eqref{ang:budget} and
+Cauchy--Schwarz, since both denominators are at least $0.534$
+and $(1/\alpha+1/\beta)/0.534<1.302^2$.
+For $I_3$ we give the details of a one-variable estimate.
+The table below bounds $I_3/\sqrt{2W}$ by $R_0$ on $l\le\lambda\le u$.
+For the first row use $2/\sqrt{0.534\alpha}$, by the first term in
+the minimum defining $I$. In all other rows put
+$w_-=0.185-u$, $w_+=0.185-l$ and define
+\[
+\begin{aligned}
+ a_1&=0.534\alpha+w_-/2, & b_1&=w_-/2+4.5\alpha w_+/\beta,\\
+ a_2&=0.534\beta-5.5\beta w_+/\alpha, &
+ b_2&=5.5\beta w_+/\alpha+1.5w_- .
+\end{aligned}
+\]
+For $q=\beta B/W$ we claim
+\[
+ \frac{I_3}{\sqrt{2W}}\le\sqrt{G_1(q)}+\sqrt{G_2(q)},\qquad
+ G_1(q)=\frac{1-q}{a_1-b_1q},\qquad G_2(q)=\frac{q}{a_2+b_2q}.
+\]
+Indeed the two denominators $C-6B$ and $C-6A$ are bounded below by
+$0.534+A/2-4.5B$ and $0.534-5.5A+1.5B$, respectively. These are
+positive since $B\le W/(\alpha+\beta)$ and $A\le0.145/\alpha$.
+After this substitution both fractions defining the second terms
+increase weakly with $A$, so replace it by $W(1-q)/\alpha$.
+Bounding $W(1-q)$ from below by $w_-(1-q)$ in the first denominator
+and from above by $w_+(1-q)$ in the second, and using the opposite
+bounds on $Wq$, gives the claim.
+
+As $a_1>b_1>0$ and $a_2,b_2>0$, both $G_i$ are concave on $[0,1]$.
+At the tabulated $q_0$ put $r=-G_1'(q_0)$, $s_1=G_2'(q_0)$.
+Cauchy--Schwarz and the two tangent lines show that we may take any
+$R_0$ satisfying
+\[
+ R_0^2\ge(r+s_1)\left(\frac{G_1(q_0)}r+\frac{G_2(q_0)}{s_1}\right).
+\]
+The linear terms cancel. The last two columns round up
+$\sqrt{u}$ and $\sqrt{2x(0.185-x)}$ where $x$ is the point of $[l,u]$
+closest to $0.0925$. Thus all entries can be checked by squaring.
+\[
+\begin{array}{cc|cc|cc}
+ l&u&q_0&R_0&U_1&U_2\\ \hline
+ 0&.040&-&2.206&.201&.108\\
+ .040&.060&.15&1.632&.245&.123\\
+ .060&.080&.25&1.518&.283&.130\\
+ .080&.095&.30&1.460&.309&.131\\
+ .095&.110&.30&1.427&.332&.131\\
+ .110&.125&.30&1.400&.354&.129\\
+ .125&.150&.30&1.379&.388&.123\\
+ .150&.185&.30&1.348&.431&.103
+\end{array}
+\]
+In every row \eqref{ang:sum} gives
+\[
+ \sum L\le\frac{2.93U_1+(8.14 R_0+7.36\cdot1.302)U_2}{4.898}<0.77 .
+\]
+
+Finally each $L<0.19$. For the large coordinates this follows from
+$L\le4K/3$. For the others $L\le5.4K I$ and it suffices to check
+$\lambda I^2<0.028$. If $\lambda\le0.04$ use
+$I^2\le2W/(0.534\alpha)$. Otherwise
+$C-6B\ge0.534-4B>0.398$, so
+$\lambda I(A,B,3)^2\le0.185^2/(2\alpha\cdot0.398)<0.028$.
+Also $C-6A\ge0.534-5.5(0.145-\beta B)/\alpha+1.5B>15B$,
+giving $\lambda I(B,A,3)^2\le0.185\cdot2/15$.
+The same estimates apply for the smaller $z$.
+Since $\arcsin L\le1.007L$ on $[0,0.19]$ by
+$\sin t\ge t-t^3/6$, Lemma~\ref{ang:arcs} bounds the total forbidden
+length for all the countably many groups by
+$2\cdot1.007\cdot0.77<1.567<\pi/2$.
+\end{proof}
+
+\section{Applying the extension theorem}\label{sec:apply}
+
+We prove Theorem~\ref{main}. Translate the given centre to zero.
+Choose a minimizing chord $PQ$ whose endpoints are each other's
+only unit neighbours. Use the notation of the preceding section.
+
+\paragraph{A centre on the chord line.}
+If $h=0$, every unit chord has its own parameters $J',h'$ satisfying
+\[
+ (J')^2+(\sqrt3/2-h')^2\ge3/4,\qquad
+ (J')^2+J'+(h')^2\le .11635 .
+\]
+Thus $J'<.117$, $h'<.342$ and
+$h'(\sqrt3-h')\le(.117)^2$, so $h'<.01$. The unit directions
+from zero to the endpoints differ from the two opposite chord
+directions by less than $.01/(.5-.117)<.027$ in norm. Indeed, the
+chord length on a unit circle for an acute angle is at most its
+tangent. Partition directions by which of the five vertices of a
+regular simplex on the unit sphere gives the largest scalar product,
+including ties in every corresponding class. That product is at least
+$1/4$, since the simplex contains the ball of radius $1/4$ centred
+at zero (distinct vertices have scalar product $-1/4$). Two unit
+directions in one class have sum of norm at least $1/2$ and cannot
+be the directions of a unit chord. The resulting closed cones,
+including zero which has no neighbour, give five compact independent
+sets after intersection with $X$.
+
+\paragraph{Changing the cap near the endpoints.}
+Let $h>0$ and denote the open cap of the preceding section by $E_0$.
+Near the poles use $h_i=u_i$ and $\Pi(i)=\pi_i$ everywhere, so
+the coordinates on the two sides are the same orthogonal ones.
+The identity $2\delta_i=D_i^2-L_i$ gives
+\[
+ E_0:\quad h_i<k_0(D_i^2-L_i),\qquad k_0=1/(2\sqrt3).
+\]
+We will increase the coefficient of $D_i^2$ near each pole so
+that ordinary contacts on the remaining part have strictly obtuse
+projection angles. With $x$ near $P$, $y$ near $Q$ we have
+\begin{align*}
+ |x|^2-|P|^2&=(1/2+J)D_x^2+(J-1/2)L_x-2h h_x,\\
+ |y|^2-|Q|^2&=(1/2-J)D_y^2-(J+1/2)L_y-2h h_y .
+\end{align*}
+The number $1/2-J-1.2 h$ is positive. Indeed,
+$1.44(.11635-J-J^2)<(.5-J)^2$ for $J\ge0$.
+Consequently for some fixed $C>k_0$, a point satisfying
+$h_i\le .6 D_i^2-C L_i$ has the corresponding increment at least
+$c_1(D_i^2+L_i)$ for some $c_1>0$. For a point of $E_0$ the
+increment is at least $c_1D_i^2-C_1 L_i$, adjusting the constants.
+No actual chord can give two strictly positive increments, by the
+comparison of endpoint norms in Lemma~\ref{ang:poles}.
+
+Fix $M>1+2C_1/c_1$ and take $\rho>0$ small. Use the open set
+\begin{align*}
+ E={}&\{D_i<\rho,\ h_i<.6D_i^2-C L_i\}\\
+   &{}\cup\{D_i<2M\rho,\ h_i<k_0D_i^2-C L_i\}
+      \cup(E_0\cap\{D>M\rho\}).
+\end{align*}
+It misses the poles. Any unit pair in $E$ must have one endpoint
+in the first set since the other two are contained in $E_0$.
+The other endpoint must then be close to the opposite pole. If
+both points are in the first two sets their positive increments
+contradict minimality. Otherwise let $x$ denote the nearer point
+and $y$ the one with $D_y>M\rho$. Since
+$L_x+L_y\le 2D_xD_y$ by the displacement dot product on a unit
+pair, the increment at $y$ is positive as well. This proves
+independence. Moreover an ordinary point in $\overline E$
+approaching either pole could only have neighbours in $\overline E$
+approaching the other. Eventually both would satisfy the closed
+$.6$ inequality, impossible by the same argument.
+
+Write $H=X\setminus E$. For $D_i<2M\rho$ its points satisfy
+$h_i\ge k_0D_i^2-C L_i$. This holds also beyond that range
+near the poles by the old cap inequality. At $D_i<\rho$ one
+has $h_i\ge .6D_i^2-C L_i$. Thus for unit pairs in $H$
+sufficiently near the poles, \eqref{identity} yields
+\[
+ -2\pi_x\cdot\pi_y
+ \ge (1-o(1))(L_x+L_y)+(2\cdot .6^2-1/2)D_x^2D_y^2>0 .
+\]
+Here $h_x^+h_y^+\ge .6^2D_x^2D_y^2-o(L_x+L_y)$ by the height
+bounds, and the negative parts cost $o(L_x+L_y)$.
+
+Finally $H$ admits only points with $D\le M\rho$ in addition to
+the old complement. Their neighbours approach the opposite poles
+as $\rho\to0$. By Lemma~\ref{near} with both height coefficients
+$k_0$, the newly forbidden rotations have measure tending to zero.
+By Lemma~\ref{ang:quadrants} a positive measure set of rotations
+remains for small enough $\rho$. All the conditions of
+Theorem~\ref{extension} now hold. This proves Theorem~\ref{main}.
+\hfill$\square$
+
+\section{A non-isolated minimizing chord}\label{example}
+
+Both endpoints of the chosen chord can be limits of points with
+infinitely many unit neighbours spanning three independent directions.
+This can happen even when the smallest enclosing ball has squared
+radius \(0.34\) and needs five supporting points.
+
+Use the standard basis of \(\mathbb R^4\), with centre \(o=0\), and put
+\[
+ m=-0.3e_4,\qquad d(t)=\cos t\,e_1+\sin t\,e_2,\qquad 0\le t\le 0.01 .
+\]
+For each sign include the anchors \(A_\pm(t)=m\pm d(t)/2\) and the points
+\[
+ m\pm(\cos t-1/2)d(t)+\sin t\,w,
+ \qquad w\in\operatorname{span}\{e_3,e_4\},\quad |w|=1,\quad w\cdot e_4\ge0.9.
+\]
+Complete \(X\) by adding \(0\) and the three points
+\(B_i=0.3e_4+v_i/2\), where the \(v_i\) are unit vectors in the
+\(e_2,e_3\) plane at mutual angles \(2\pi/3\). This set is compact.
+Write \(P=A_-(0)\) and \(Q=A_+(0)\).
+
+For a point in either of the first two families, write \(a=0\) for an
+anchor and \(a=t\) otherwise. Its squared norm is
+\[
+ 0.34+1-\cos a-0.6\sin a\,(w\cdot e_4)\le 0.34,
+\]
+with strict inequality for \(a>0\). Each point is within \(0.015\) of
+\(P\) or \(Q\), since \(|d(t)-d(0)|/2\le t/2\) and its distance to the
+corresponding anchor is \(2\sin(a/2)\le a\).
+Hence its distance to a \(B_i\) is at most \(\sqrt{0.86}+0.015<1\).
+The \(B_i\) have pairwise distance \(\sqrt3/2\).
+
+For two points from the first two families with parameters \(a,b\),
+the triangle inequality in the \(e_1,e_2\) plane bounds their squared
+distance by
+\[
+ (\cos a+\cos b-1)^2+|\sin a\,w-\sin b\,w'|^2
+ =1+2(1-\cos a)(1-\cos b)-2\sin a\sin b\, w\cdot w'.
+\]
+This is strictly below one if \(a,b>0\), since
+\(w\cdot w'\ge 0.62\) and \(\tan(a/2)\tan(b/2)<0.62\).
+If either point is an anchor, equality holds exactly for opposite signs
+at the same \(t\), by equality in the planar triangle inequality.
+Thus \(X\) has diameter one and \(P,Q\) are each other's only unit
+neighbours. For \(t>0\), the neighbours of each anchor include the
+opposite anchor and the whole opposite arc. The incident unit vectors
+span \(\operatorname{span}\{d(t),e_3,e_4\}\), since differences along
+the arc span the \(e_3,e_4\) plane.
+
+For any unit chord \(xy\) put \(M=(x+y)/2\). Then
+\(|M|^2=(|x|^2+|y|^2)/2-1/4\le 0.09\).
+If \(|z-x|,|z-y|\ge1\), then
+\(|z-M|^2=(|z-x|^2+|z-y|^2)/2-1/4\ge 3/4\).
+Hence \(F(x,y)\ge(\sqrt3/2-0.3)^2\).
+For each anchor pair equality holds, as witnessed by
+\(m+(\sqrt3/2)e_4\). In particular \(PQ\) is a limit of other minimizing
+chords, and each endpoint lies in the closure of the branching points.
+
+Finally \(P,Q,B_1,B_2,B_3\) are affinely independent and have barycentre
+zero with weights \(1/4,1/4,1/6,1/6,1/6\). Their weighted mean squared
+distance to any centre \(z\) is \(0.34+|z|^2\), proving the claim about
+the radius. The only contacts are the anchors and the \(B_i\).
+Any convex combination of contacts giving zero must put half its
+weight on each level of the fourth coordinate. The anchors must include
+both signs to cancel the first coordinate. Their normalized mean in
+the \(e_2,e_3\) plane has norm at most \(0.005\), whereas the corresponding
+mean for at most two of the \(B_i\) has norm at least \(1/4\).
+Thus all three \(B_i\) are necessary. The example illustrates the
+hypotheses only. It even admits a strict two-part partition by grouping
+the first two families by sign and adding the remaining points to one
+part.
+
+\section*{Disclosure}
+Siyuan Li organized the research and set the goals and acceptance
+criteria. OpenAI Codex with GPT models developed the proofs, wrote
+the manuscript and conducted the internal reviews. There has been
+no independent human verification. We make no priority claim.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{K}
+A.~Kolpakov, \emph{Sharp Borsuk partitions of projector images and
+bounds for arbitrary sets}, preprint,
+\href{https://hexagonmath.org/pdf/2612.08201v2}{Hexagon 2612.08201v2}
+(2026).
+
+\bibitem{Sphere}
+S.~Li, \emph{Orthogonality in five dimensions and Borsuk partitions
+of subsets of the three-sphere}, research manuscript,
+\href{https://github.com/SatoriYoukai/borsuk-spherical-sets/blob/9b9ad0e050723035298cf29efca17a7ca0974acd/main.pdf}{revision \texttt{9b9ad0e}} (2026).
+
+\bibitem{Completion}
+S.~Li, \emph{Two-point tests for constrained completions of constant
+width}, research manuscript,
+\href{https://github.com/SatoriYoukai/borsuk-completion/blob/87e75ac6cb0f3e15c7b70e99d70fb738ae6feb69/main.pdf}{revision \texttt{87e75ac}} (2026).
+
+\bibitem{SagerA}
+Sager611, \emph{All but one point: five parts for $r<1/3$ when a
+diameter ends twice on the smallest sphere},
+\href{https://github.com/Sager611/riemann/blob/101e1e185355fe73f42849a7716b9c50d0f1be66/Borsuk/agents/borsukgap4/LEMMA_A.md}{public research notes},
+revision \texttt{101e1e1} (2026).
+
+\bibitem{SagerClosed}
+Sager611, \emph{Three contacts at $r=1/3$: every compact admissible
+set splits},
+\href{https://github.com/Sager611/riemann/blob/101e1e185355fe73f42849a7716b9c50d0f1be66/Borsuk/agents/borsukhalf4/CLOSED.md}{public research notes},
+revision \texttt{101e1e1} (2026).
+
+\bibitem{X}
+C.~Xiang, \emph{Five-part Borsuk partitions in four dimensions at
+small and large circumradius}, preprint,
+\href{https://hexagonmath.org/pdf/2612.02070v1}{Hexagon 2612.02070v1}
+(2026).
+\end{thebibliography}
+\end{document}
